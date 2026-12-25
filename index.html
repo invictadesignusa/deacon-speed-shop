@@ -18,13 +18,13 @@ h1,h2,h3,.price{font-family:Oswald,sans-serif;text-transform:uppercase;margin:0}
 .full{width:100%;display:block;aspect-ratio:21/9;object-fit:cover}@media(max-width:640px){.full{aspect-ratio:21/9}}
 .blurb{text-align:center;padding:1.4rem 1rem;font-size:clamp(14px,2vw,20px)}
 section{padding:0;max-width:none;margin:0}section>h2,section>input,section>p{margin-left:1rem;margin-right:1rem}input{width:calc(100% - 2rem)}section>h2{font-size:clamp(34px,6vw,64px);margin:1rem 0}
-.abe{display:grid;grid-template-columns:280px 1fr;gap:1rem;background:transparent;border:0;box-shadow:none;padding:0 1rem 1rem;margin-bottom:1rem}
-.abe img{width:100%;aspect-ratio:1;object-fit:cover}.abe h3{font-size:28px}.scale div{margin:.35rem 0}
+.abe{display:block;background:transparent;border:0;box-shadow:none;padding:0;margin-bottom:1rem}.abe>div{padding:1rem}
+.abe img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;display:block}.abe h3{font-size:28px}.scale div{margin:.35rem 0}
 .dot{display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-radius:50%;margin-right:4px;vertical-align:middle}.dot.on{background:var(--accent)}
 input{width:100%;padding:.9rem;font:inherit;background:var(--surface);color:var(--text);border:2px solid var(--border);margin-bottom:1rem}
 .grid{display:grid;grid-template-columns:1fr;gap:0}@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:transparent;border:0;box-shadow:none;cursor:pointer}
-.collage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:150px;height:150px;overflow:hidden}.collage img{width:100%;height:150px;min-height:0;object-fit:cover;display:block}
+.collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:150px;height:150px;overflow:hidden}.collage img{width:100%;height:150px;min-height:0;min-width:0;object-fit:cover;display:block}
 .cardbody{padding:.8rem 1rem 1.4rem}.card h3{font-size:24px}.note{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button,.btn{background:var(--accent);color:var(--onaccent);border:2px solid var(--border);font:700 18px Oswald;text-transform:uppercase;padding:.65rem 1rem;cursor:pointer;text-decoration:none;display:inline-block}
 .twolane h2{font-size:clamp(30px,5vw,56px);margin:2rem 0 1rem}.twolane p{font-size:18px;line-height:1.6;padding:1rem 0 2rem}
@@ -35,7 +35,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}.mhead{position:sticky;top:0;backgrou
 .mbody{padding:1rem}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.strip img{width:100%;height:90px;object-fit:cover;cursor:pointer}.strip img.sel{outline:3px solid var(--accent)}
 .big{width:100%;aspect-ratio:16/9;object-fit:cover;margin:.5rem 0}.market{border:2px dashed var(--dim);padding:1rem;margin:1rem 0;line-height:1.55}
 .mbody p{line-height:1.6}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0}
-@media(max-width:640px){.abe{grid-template-columns:130px 1fr}.collage{grid-template-rows:104px;height:104px}.collage img{height:104px}}
+@media(max-width:640px){.collage{grid-template-rows:104px;height:104px}.collage img{height:104px}}
 </style></head><body>
 <header class="hero"><img src="img/plaque-hero.jpg" alt="Cast Deacon Speed Shop plaque — DEACON, SPEED SHOP, EST. 1946 — leaning on weathered wood">
 <div class="hero-text"><h1>Swap Meet <span>&amp; Speed Shop</span></h1><div class="tag">Money talks and bullshit walks.</div>
@@ -49,28 +49,6 @@ dialog::backdrop{background:rgba(0,0,0,.7)}.mhead{position:sticky;top:0;backgrou
 <div><h3>Honest Abe rates every part</h3><div class="scale" id="scale"></div><p>That's the whole system. If Abe says 2, it needs work. Believe him.</p></div></div>
 <input id="search" type="search" placeholder="Search parts…" aria-label="Search parts">
 <div class="grid" id="grid"></div><p id="none" hidden>Nothing matches. Try another word.</p></section>
-<section id="addpart"><h2>Add a Part</h2>
-<div style="padding:0 1rem 2rem;max-width:720px">
-<p style="line-height:1.6">Snap up to three photos, give it a name and an Honest Abe rating, and say what you know. Muse writes the curated description and suggests the price from the market — you approve it before it goes on the shelf.</p>
-<label>Photos (up to 3)<br><input id="ap-photos" type="file" accept="image/*" multiple style="width:100%"></label>
-<div id="ap-preview" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.6rem 0"></div>
-<label>What is it?<br><input id="ap-title" placeholder="e.g. Mallory Unilite SBC distributor"></label>
-<label>Honest Abe rating<br><select id="ap-abe" style="width:100%;padding:.9rem;font:inherit;margin-bottom:1rem"><option value="5">5/5 Bolt it on</option><option value="4">4/5 Good used</option><option value="3" selected>3/5 Driver</option><option value="2">2/5 Needs work</option><option value="1">1/5 Core / parts</option></select></label>
-<label>What do you know about it?<br><textarea id="ap-notes" rows="4" placeholder="Condition, fitment, what's included, flaws — plain talk." style="width:100%;padding:.9rem;font:inherit;background:var(--surface);color:var(--text);border:2px solid var(--border);margin-bottom:1rem"></textarea></label>
-<button id="ap-send" type="button">Send to Muse for description &amp; price</button>
-<p id="ap-done" hidden style="line-height:1.6">Draft ready — your email app should open with it. Attach the photos you picked, send it, and Muse replies with the curated description and a suggested price for your approval.</p>
-</div></section>
-<script>
-const apPhotos=document.getElementById('ap-photos'),apPrev=document.getElementById('ap-preview');
-apPhotos.addEventListener('change',()=>{apPrev.innerHTML='';[...apPhotos.files].slice(0,3).forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);i.style.cssText='width:100%;aspect-ratio:16/9;object-fit:cover';apPrev.appendChild(i)})});
-document.getElementById('ap-send').addEventListener('click',()=>{
- const t=document.getElementById('ap-title').value||'Untitled part';
- const a=document.getElementById('ap-abe').value;
- const n=document.getElementById('ap-notes').value;
- const body=`New Deacon Speed Shop listing draft\n\nTitle: ${t}\nHonest Abe: ${a}/5\nNotes: ${n}\nPhotos: attach the ${Math.min(apPhotos.files.length,3)} photo(s) picked on the site.\n\nMuse: please write the curated description, suggest a price from the market, and send it back for approval before posting.`;
- location.href='mailto:fasteddy@deaconspeedshop.com?subject='+encodeURIComponent('New listing draft: '+t)+'&body='+encodeURIComponent(body);
- document.getElementById('ap-done').hidden=false;});
-</script>
 <section class="twolane"><h2>Two-Lane Blacktop Roots. Honest Old Iron.</h2>
 <img class="full" src="img/keystone.jpg" alt="Black-and-white photo of a 1974 Camaro vintage race car staged at Keystone Dragways, control tower behind it">
 <p>Before classic cars became untouchable collector items, the ’60s belonged to real car guys and gals cruising main street, tuning carburetors in parking lots, and chasing the horizon down two-lane blacktop. At Deacon Speed Shop, we’re bringing that era back—one honest, drivable build at a time. We source, bench-check, and supply proven used parts for hot rods and muscle cars built to be driven hard, not parked behind velvet ropes.</p></section>
