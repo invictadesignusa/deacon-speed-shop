@@ -8,7 +8,7 @@
 body:before{content:"";position:fixed;inset:0;background:url(img/backdrop.jpg) center/cover;opacity:.14;filter:sepia(.4) blur(1px);z-index:-1}
 h1,h2,h3,.price{font-family:Oswald,sans-serif;text-transform:uppercase;margin:0}
 .hero{position:relative;aspect-ratio:16/9;overflow:hidden;background:#241a12}
-.hero img{position:absolute;left:0;top:0;width:54%;height:100%;object-fit:contain;object-position:left center}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,transparent 40%,rgba(20,14,8,.55) 100%)}
 .hero-text{position:absolute;z-index:2;right:4%;top:50%;transform:translateY(-50%);width:44%;color:#f3ead8}
 .hero h1{font-size:clamp(22px,5.2vw,72px);line-height:.95}.hero h1 span{color:#f6841f;display:block}
@@ -37,7 +37,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}.mhead{position:sticky;top:0;backgrou
 .mbody p{line-height:1.6}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0}
 @media(max-width:640px){.abe{grid-template-columns:130px 1fr}.collage{height:104px}.hero h1{font-size:5.4vw}.tag{font-size:3.1vw}.hero p{font-size:2.55vw;line-height:1.35}}
 </style></head><body>
-<header class="hero"><img src="img/plaque.jpg" alt="Cast Deacon Speed Shop plaque — DEACON, SPEED SHOP, EST. 1946 — leaning on weathered wood">
+<header class="hero"><img src="img/hero-16x9.jpg" alt="Cast Deacon Speed Shop plaque — DEACON, SPEED SHOP, EST. 1946 — leaning on weathered wood">
 <div class="hero-text"><h1>Swap Meet <span>&amp; Speed Shop</span></h1><div class="tag">Money talks and bullshit walks.</div>
 <p>Used parts, priced and rated by Honest Abe, 1 to 5. What's shown is what's on the table — nothing else. We're not open for walk-ins, and there's no digging through the shop.</p>
 <div class="addr">59138 Deacons Road<br>Navin, Manitoba<br><b>deaconspeedshop.com</b></div></div></header>
