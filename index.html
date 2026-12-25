@@ -24,7 +24,7 @@ section{padding:0;max-width:none;margin:0}section>h2,section>input,section>p{mar
 input{width:100%;padding:.9rem;font:inherit;background:var(--surface);color:var(--text);border:2px solid var(--border);margin-bottom:1rem}
 .grid{display:grid;grid-template-columns:1fr;gap:0}@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:transparent;border:0;box-shadow:none;cursor:pointer}
-.collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:150px;height:150px;overflow:hidden}.collage img{width:100%;height:150px;min-height:0;min-width:0;object-fit:cover;display:block}
+.collage{display:flex;width:100%;height:220px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.collage::-webkit-scrollbar{display:none}.collage img{flex:0 0 100%;width:100%;height:220px;min-width:0;object-fit:cover;display:block;scroll-snap-align:start}
 .cardbody{padding:.8rem 1rem 1.4rem}.card h3{font-size:24px}.note{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button,.btn{background:var(--accent);color:var(--onaccent);border:2px solid var(--border);font:700 18px Oswald;text-transform:uppercase;padding:.65rem 1rem;cursor:pointer;text-decoration:none;display:inline-block}
 .twolane h2{font-size:clamp(30px,5vw,56px);margin:2rem 0 1rem}.twolane p{font-size:18px;line-height:1.6;padding:1rem 0 2rem}
@@ -35,7 +35,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}.mhead{position:sticky;top:0;backgrou
 .mbody{padding:1rem}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.strip img{width:100%;height:90px;object-fit:cover;cursor:pointer}.strip img.sel{outline:3px solid var(--accent)}
 .big{width:100%;aspect-ratio:16/9;object-fit:cover;margin:.5rem 0}.market{border:2px dashed var(--dim);padding:1rem;margin:1rem 0;line-height:1.55}
 .mbody p{line-height:1.6}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0}
-@media(max-width:640px){.collage{grid-template-rows:104px;height:104px}.collage img{height:104px}}
+@media(max-width:640px){.collage{height:200px}.collage img{height:200px}}
 </style></head><body>
 <header class="hero"><img src="img/plaque-hero.jpg" alt="Cast Deacon Speed Shop plaque — DEACON, SPEED SHOP, EST. 1946 — leaning on weathered wood">
 <div class="hero-text"><h1>Swap Meet <span>&amp; Speed Shop</span></h1><div class="tag">Money talks and bullshit walks.</div>
