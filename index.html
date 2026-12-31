@@ -44,7 +44,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}.mhead{position:sticky;top:0;backgrou
 <div class="band"><h2>We take honest old iron, apply hard work and ingenuity, and turn it into diamonds.</h2></div>
 <img class="full" src="img/garage.jpg" alt="The working shop from above: a dusty green 1967 Mustang fastback barn find on the lift, the other bay empty, workbenches, tools, and two overhead doors">
 <div class="blurb">Cut it, fit it, tune it, and build it right — under real shop pressure, good steel becomes unforgettable. That's the work.</div>
-<section><h2>Swap Meet (4)</h2>
+<section><h2>Swap Meet (5)</h2>
 <div class="abe"><img src="img/abe.png" alt="Cartoon of Honest Abe at his bench holding a carburetor and a micrometer, saying: I rate 'em 1 to 5. No bull.">
 <div><h3>Honest Abe rates every part</h3><div class="scale" id="scale"></div><p>That's the whole system. If Abe says 2, it needs work. Believe him.</p></div></div>
 <input id="search" type="search" placeholder="Search parts…" aria-label="Search parts">
@@ -65,6 +65,10 @@ const SHIP_SMALL="Ships in a box, packed like we mean it, at the buyer's cost �
 const SHIP_HEAVY="Heavy iron. Pickup at the shop by appointment is best; freight can be arranged at the buyer's cost if you're serious. No walk-ins — we set a time first.";
 const WORDS={5:'Bolt it on',4:'Good used',3:'Driver',2:'Needs work',1:'Core / parts'};
 const ITEMS=[
+{k:'el-camino-dash',photos:[1, 2, 3, 4, 5, 6, 7],t:'1971 El Camino Dash — Complete, Uncut, 80K Speedo',p:'$350',a:4,note:'Complete black dash, uncut radio openings, cluster and glove box included.',
+market:'Fits 1970–72 Chevelle, El Camino, Monte Carlo, and GMC Sprint; please confirm fitment for your car.',
+desc:`Nice black dash out of a 1971 El Camino, fits 1970–72 Chevelle, El Camino, Monte Carlo, and GMC Sprint. Sweep speedometer showing 80,540, instrument cluster still in place, glove box door and ashtray included. Radio openings are factory and uncut — no aftermarket cutouts — and there are no breaks. Sold as shown; please confirm fitment for your car. Pickup in Transcona, Winnipeg.`,
+fit:'Please confirm fitment for your car.',inc:'The dash as shown in the photos.',ship:'Pickup in Transcona, Winnipeg.'},
 {k:'mopar-distributors',photos:[1,2,3,4,5],t:'Mopar Small-Block Electronic Distributors — Pair, 318/340/360',p:'$55 for the pair',a:3,note:'One ran good when pulled, the other untested — a runner plus a spare.',
 market:'Chrysler small-block V8 fitment (318/340/360); please confirm fitment for your engine.',
 desc:`Pair of Chrysler electronic-ignition distributors for small-block Mopar V8s (318/340/360). Tag numbers 3874115 and 4091549. One ran good when pulled — possibly from a 1973 Dodge — the other is untested, so you're getting a runner plus a spare. Both complete with tan caps and vacuum advance as shown. Sold as-is; please confirm fitment for your engine. Pickup in Transcona, Winnipeg.`,
